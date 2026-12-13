@@ -120,6 +120,12 @@ jobs:
             --email=admin@admin.com --username=admin --password=admin \
             --default-content=default --template='${{ steps.tpl.outputs.name }}' --no-interaction
           php artisan template:publish '${{ steps.tpl.outputs.name }}' || true
+          # Restore the template's FULL demo content (hero photos, sections) so
+          # the main screenshot shows the real design, not the bare starter page.
+          T='${{ steps.tpl.outputs.name }}' php artisan tinker --execute='$t=getenv("T");$i=new \MicroweberPackages\Install\TemplateInstaller();$i->setSelectedTemplate($t);$i->setInstallDefaultContent(true);$i->setLanguage("en");$i->setLogger(function($x){});$i->run();save_option("current_template",$t,"template");save_option("template",$t,"template");' || true
+          php artisan storage:link || true
+          php artisan cache:clear || true
+          php artisan template:publish '${{ steps.tpl.outputs.name }}' || true
 
       - name: Trim phpunit.dusk.xml to the screenshot test
         run: |
