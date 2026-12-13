@@ -1,6 +1,6 @@
 {
     "name": "microweber-templates/conference",
-    "description": "Conference \u2014 a thin child of the Base template.",
+    "description": "Conference — a thin child of the Base template.",
     "type": "microweber-template",
     "authors": [
         {
@@ -16,11 +16,6 @@
         "child",
         "base"
     ],
-    "autoload": {
-        "psr-4": {
-            "Templates\\Conference\\": ""
-        }
-    },
     "extra": {
         "preview_url": "https://templates.microweber.com/conference/public"
     },
