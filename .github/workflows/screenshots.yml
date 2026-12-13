@@ -48,6 +48,16 @@ jobs:
           REPO="${GITHUB_REPOSITORY##*/}"
           echo "name=${REPO%-v3}" >> "$GITHUB_OUTPUT"
 
+      # The engine's shared setup-php composite action hardcodes
+      # /home/runner/work/microweber/microweber/.env.example. When this workflow
+      # runs from a template repo the workspace is named after THIS repo, so
+      # alias the hardcoded path to the real workspace instead of editing the
+      # shared engine action.
+      - name: Alias workspace for engine's hardcoded paths
+        run: |
+          sudo mkdir -p /home/runner/work/microweber
+          sudo ln -sfn "$GITHUB_WORKSPACE" /home/runner/work/microweber/microweber
+
       - uses: ./.github/actions/setup-php
         with:
           php_version: ${{ matrix.php-versions }}
@@ -78,6 +88,12 @@ jobs:
           class ScreenshotLayoutsTest extends DuskModuleScreenshots
           {
               public \$template_name = '${T}';
+              // Only the main install/marketplace screenshot is per-template; the
+              // ~30min base layout/module screenshot loops write to engine/Base
+              // dirs (not this template's) and are shipped engine-wide instead,
+              // so no-op them here to keep each CI run fast.
+              public function it_creates_modules_screenshots(): void {}
+              public function it_creates_screenshots(): void {}
           }
           PHP
 
