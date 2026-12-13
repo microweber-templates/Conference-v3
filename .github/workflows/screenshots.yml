@@ -1,0 +1,155 @@
+name: Generate screenshots
+
+# Manually-triggered screenshot generation for THIS template repo. Pulls the
+# Microweber engine (filament-5), installs a site with this template active,
+# runs the Dusk screenshot pipeline, and commits the regenerated layout +
+# main screenshots back into this repo (resources/assets/). Uses the default
+# GITHUB_TOKEN — no cross-repo secret needed, since it writes to itself.
+
+on:
+  workflow_dispatch:
+    inputs:
+      engine_ref:
+        description: 'Microweber branch/tag to build the engine from'
+        required: false
+        default: 'filament-5'
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        php-versions: ['8.4']
+    steps:
+      - name: Checkout this template repo
+        uses: actions/checkout@v4
+
+      - name: Resolve template name (repo name minus -v3)
+        id: tpl
+        run: |
+          REPO="${GITHUB_REPOSITORY##*/}"
+          echo "name=${REPO%-v3}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout Microweber engine
+        uses: actions/checkout@v4
+        with:
+          repository: microweber/microweber
+          ref: ${{ github.event.inputs.engine_ref || 'filament-5' }}
+          path: .engine
+
+      - uses: ./.engine/.github/actions/setup-php
+        with:
+          php_version: ${{ matrix.php-versions }}
+
+      - name: Composer install (engine)
+        working-directory: .engine
+        run: composer install --dev
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: ./.engine/package-lock.json
+      - name: npm build (engine)
+        working-directory: .engine
+        run: |
+          npm install
+          npm run build
+
+      - name: Place this template + add its screenshot test
+        run: |
+          T='${{ steps.tpl.outputs.name }}'
+          rm -rf ".engine/Templates/$T"
+          rsync -a --exclude='.git' --exclude='.github' ./ ".engine/Templates/$T/"
+          mkdir -p ".engine/Templates/$T/Tests/Browser"
+          cat > ".engine/Templates/$T/Tests/Browser/ScreenshotLayoutsTest.php" <<PHP
+          <?php
+          namespace Templates\\${T}\\Tests\\Browser;
+          use Tests\\BrowserLegacy\\ModuleScreenshots\\DuskModuleScreenshots;
+          class ScreenshotLayoutsTest extends DuskModuleScreenshots
+          {
+              public \$template_name = '${T}';
+          }
+          PHP
+
+      - name: Apache on :8000 (DocumentRoot = engine public)
+        run: |
+          sudo add-apt-repository -y ppa:ondrej/php
+          for i in 1 2 3; do sudo apt-get update -y && sudo apt-get install -y libapache2-mod-php${{ matrix.php-versions }} && break || sleep 10; done
+      - uses: thunder/apache-shiva-php-action@v1
+        with:
+          php-version: '8.4'
+          site-directory: ${{ github.workspace }}/.engine/public
+          http-port: 8000
+
+      - name: Matching chromedriver
+        working-directory: .engine
+        run: php artisan dusk:chrome-driver --detect
+
+      - name: Install the Dusk sqlite DB with this template active
+        working-directory: .engine
+        run: |
+          cp .env.dusk .env
+          mkdir -p storage
+          touch storage/database.sqlite
+          CACHE_STORE=array php artisan microweber:install \
+            --db-driver=sqlite --db-name=storage/database.sqlite --db-prefix= \
+            --email=admin@admin.com --username=admin --password=admin \
+            --default-content=default --template='${{ steps.tpl.outputs.name }}' --no-interaction
+          php artisan template:publish '${{ steps.tpl.outputs.name }}' || true
+
+      - name: Trim phpunit.dusk.xml to the screenshot test
+        working-directory: .engine
+        run: |
+          T='${{ steps.tpl.outputs.name }}'
+          cat > phpunit.dusk.xml <<XML
+          <?xml version="1.0" encoding="UTF-8"?>
+          <phpunit backupGlobals="false" beStrictAboutTestsThatDoNotTestAnything="false" colors="true" processIsolation="false" stopOnError="false" stopOnFailure="false" cacheDirectory=".phpunit.cache" backupStaticProperties="false">
+            <testsuites><testsuite name="Screenshots"><file>./Templates/${T}/Tests/Browser/ScreenshotLayoutsTest.php</file></testsuite></testsuites>
+          </phpunit>
+          XML
+
+      - name: Generate screenshots (headless; DuskTestCase uses --headless=new)
+        working-directory: .engine
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          chmod -R 0755 vendor/laravel/dusk/bin/ || true
+          php artisan dusk
+
+      - name: Copy generated screenshots back into this repo
+        run: |
+          T='${{ steps.tpl.outputs.name }}'
+          mkdir -p resources/assets/img/screenshots
+          rsync -a ".engine/Templates/$T/resources/assets/img/screenshots/" resources/assets/img/screenshots/ 2>/dev/null || true
+          for f in screenshot.jpg screenshot_large.jpg; do
+            [ -f ".engine/Templates/$T/resources/assets/$f" ] && cp ".engine/Templates/$T/resources/assets/$f" "resources/assets/$f" || true
+          done
+
+      - name: Commit screenshots
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add resources/assets/img/screenshots resources/assets/screenshot.jpg resources/assets/screenshot_large.jpg 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(screenshots): regenerate layout + main screenshots"
+            git push
+          else
+            echo "No screenshot changes."
+          fi
+
+      - name: Upload screenshots artifact (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-attempt${{ github.run_attempt }}
+          path: resources/assets/img/screenshots
+          if-no-files-found: warn
+          retention-days: 14
