@@ -66,18 +66,37 @@
 	#mw-element-1743086726847 {
 		font-weight: 700;
 	}
-	#mw-element-1743090391419 {
-		background-image: url('{SITE_URL}storage/ablo-heimplatz-zodcbkeohk8-unsplashjpg.jpg');
+	/* html body beats live_edit.css, which rewrites {SITE_URL}storage/ into a 404. */
+	html body #mw-element-1743090391419 {
+		background-image: url("../img/content/ablo-heimplatz-zodcbkeohk8-unsplashjpg.jpg");
 	}
-	#mw-element-1743090391420 {
-		background-image: url('{SITE_URL}storage/lexander-popov-jfomm1mton4-unsplash-1jpg.jpg');
+	html body #mw-element-1743090391420 {
+		background-image: url("../img/content/lexander-popov-jfomm1mton4-unsplash-1jpg.jpg");
 	}
-	#mw-element-1743090391421 {
-		background-image: url('{SITE_URL}storage/lexander-popov-f3e6yno3y98-unsplashjpg.jpg');
+	html body #mw-element-1743090391421 {
+		background-image: url("../img/content/lexander-popov-f3e6yno3y98-unsplashjpg.jpg");
+	}
+	/* Default skin-26 copy was saved inside the party column and renders as plain text. */
+	section[field="layout-content-skin-26-layouts-20220504070101"] {
+		display: none;
 	}
 	#mw-element-1743090391449 {
 		max-width: 100%;
 		width: 176px;
 		height: auto;
+	}
+
+	/*
+	 * Hero copy is white (.text-white / .mw-layout-dark-background) but the
+	 * saved field replaces the section interior, so the background module never
+	 * renders. section.section then paints the viewport white. Restore the seed
+	 * photo + overlay on the section itself (beats section.section).
+	 */
+	section.section[field="layout-header-skin-1-module-layouts-1"] {
+		background-color: #3a0a48;
+		background-image: linear-gradient(rgba(100, 10, 123, 0.376), rgba(100, 10, 123, 0.376)), url("../img/content/lexandre-pellaes-6vajp0pscx0-unsplashjpg.jpg");
+		background-size: cover;
+		background-position: center center;
+		background-repeat: no-repeat;
 	}
 }
