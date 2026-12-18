@@ -2,29 +2,42 @@
 
 @section('head')
 <style>
+    html:has(body.Conference),
+    body.Conference { overflow-x: hidden; }
     body.Conference .mw-powered-by,
     body.Conference #footer-logo-footer-layout { display: none !important; }
+    body.Conference .logo-text {
+        font-weight: 400; font-size: 37px; line-height: 54px; color: #fff;
+        display: inline-flex; align-items: center; width: 182px; height: 54px; white-space: nowrap;
+    }
     .conf-page, .conf-page * { box-sizing: border-box; }
     .conf-page { background: #fff; color: #1c1c1c; font-family: Jost, "Segoe UI", sans-serif; }
     .conf-page h1, .conf-page h2, .conf-page h3, .conf-page h5, .conf-page p, .conf-page a, .conf-page li, .conf-page button, .conf-page label, .conf-page input, .conf-page textarea { font-family: Jost, "Segoe UI", sans-serif; }
     .conf-wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
-    .conf-hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #2a1033 center / cover no-repeat; text-align: center; }
+    .conf-hero { position: relative; min-height: 800px; display: flex; align-items: flex-start; justify-content: flex-start; background: #2a1033 center / cover no-repeat; text-align: left; }
     .conf-veil { position: absolute; inset: 0; background: rgba(100, 10, 123, 0.57); }
-    .conf-hero-copy { position: relative; z-index: 1; padding: 48px 16px; }
-    .conf-page h1.conf-title { margin: 0 0 18px; color: #fff; font-size: 82px; line-height: 1.05; font-weight: 700; }
-    .conf-page h1.conf-title span { display: block; color: #fff; }
-    .conf-page p.conf-venue { margin: 0 0 12px; color: #fff; font-size: 20px; }
+    .conf-hero-copy { position: relative; z-index: 1; padding: 162px 0 80px 210px; }
+    .conf-page h1.conf-title { margin: 0 0 18px; color: #fff; font-size: 64px; font-weight: 400; width: 846px; max-width: 100%; text-align: left; }
+    .conf-page h1.conf-title span { display: block; color: #fff; font-size: 82px; font-weight: 600; line-height: 123px; }
+    .conf-page p.conf-venue { margin: 0 0 12px; color: #fff; font-size: 20px; text-align: left; }
     .conf-page p.conf-venue u { color: #fff; }
-    .conf-page h1.conf-date { margin: 0; color: #fff; font-size: 48px; font-weight: 500; }
+    .conf-page h1.conf-date { margin: 0; color: #fff; font-size: 64px; font-weight: 400; line-height: 96px; text-align: left; }
     .conf-about { padding: 72px 0; }
     .conf-about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
-    .conf-page h2.conf-h { margin: 0 0 16px; color: #640a7b; font-size: 36px; }
+    .conf-page h2.conf-h { margin: 0 0 16px; color: #640a7b; font-size: 52px; font-weight: 700; line-height: 78px; }
+    .conf-partners h2.conf-h { color: #000; font-weight: 400; }
+    .conf-contact h2.conf-h { color: #000; font-size: 44px; font-weight: 400; line-height: 66px; }
+    .conf-party h2.conf-party-title { text-align: center; width: 100%; }
     .conf-page p.conf-lead { margin: 0; color: #1c1c1c; font-size: 18px; line-height: 1.6; }
     .conf-about img { width: 100%; height: auto; display: block; }
     .conf-speakers { padding: 24px 0 72px; text-align: center; }
     .conf-page p.conf-sub { margin: 0 auto 28px; max-width: 640px; color: #1c1c1c; font-size: 20px; }
-    .conf-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; text-align: center; }
-    .conf-cards img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; display: block; }
+    .conf-cards { display: grid; grid-template-columns: repeat(3, 296px); justify-content: center; gap: 30px; text-align: center; }
+    .conf-cards img { width: 296px; object-fit: cover; object-position: center top; display: block; }
+    .conf-cards article:nth-child(1) img, .conf-cards article:nth-child(4) img, .conf-cards article:nth-child(6) img { height: 445px; }
+    .conf-cards article:nth-child(2) img { height: 312px; }
+    .conf-cards article:nth-child(3) img { height: 300px; }
+    .conf-cards article:nth-child(5) img { height: 299px; }
     .conf-page h5.conf-name { margin: 14px 0 4px; color: #640a7b; font-size: 20px; font-weight: 700; }
     .conf-page p.conf-role { margin: 0 0 8px; color: #1c1c1c; }
     .conf-social { display: flex; justify-content: center; gap: 14px; list-style: none; margin: 0; padding: 0; }
@@ -35,12 +48,18 @@
     .conf-page h1.conf-stat { margin: 0 0 8px; color: #fff; font-size: 42px; }
     .conf-page p.conf-stat-line { margin: 0; color: #fff; font-size: 18px; }
     .conf-schedule, .conf-ticket, .conf-party, .conf-contact, .conf-partners { padding: 64px 0; }
-    .conf-slot { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #eadff0; }
-    .conf-page .conf-slot h2 { margin: 0; color: #640a7b; font-size: 22px; }
-    .conf-page .conf-slot span { color: #1c1c1c; white-space: nowrap; }
+    .conf-line { position: relative; max-width: 1080px; margin: 0 auto; }
+    .conf-line:before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #e4e4e4; }
+    .conf-slot { width: 46%; padding: 28px 0; position: relative; }
+    .conf-slot.is-left { margin-right: auto; text-align: right; padding-right: 28px; }
+    .conf-slot.is-right { margin-left: auto; text-align: left; padding-left: 28px; }
+    .conf-page .conf-slot h2 { margin: 0; color: #000; font-size: 52px; font-weight: 400; line-height: 1.15; }
+    .conf-page .conf-slot h2 font { color: #640a7b; font-weight: 600; }
+    .conf-page .conf-slot span { display: block; margin-top: 12px; color: #1c1c1c; font-size: 16px; }
     .conf-page a.conf-download { color: #640a7b; font-weight: 700; }
-    .conf-ticket { text-align: center; }
-    .conf-page h1.conf-price { margin: 0 0 12px; color: #640a7b; font-size: 64px; }
+    .conf-ticket { text-align: center; background: #1a1020; }
+    .conf-page h1.conf-price { margin: 0 0 12px; color: #fff; font-size: 64px; font-weight: 400; line-height: 96px; }
+    .conf-ticket .conf-price-note { color: #fff; }
     .conf-page p.conf-price-note { margin: 0 0 18px; color: #1c1c1c; }
     .conf-page button.conf-buy, .conf-page button.conf-send { background: #640a7b; color: #fff; border: 0; min-height: 52px; padding: 0 28px; cursor: pointer; }
     .conf-party-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
@@ -54,14 +73,27 @@
     .conf-form input, .conf-form textarea { border: 1px solid #d9c6e2; padding: 12px 14px; color: #1c1c1c; background: #fff; width: 100%; }
     .conf-partners { text-align: center; }
     .conf-logos { display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 24px; }
-    .conf-logos img { height: 72px; width: auto; }
+    .conf-logos { align-items: flex-start; }
+    .conf-logos img { height: auto; width: auto; object-fit: contain; }
+    .conf-logos img:nth-child(1) { width: 161px; height: 150px; }
+    .conf-logos img:nth-child(2) { width: 178px; height: 178px; }
+    .conf-logos img:nth-child(3) { width: 150px; height: 150px; }
+    .conf-logos img:nth-child(4) { width: 191px; height: 191px; }
     @media (max-width: 800px) {
-        .conf-page h1.conf-title { font-size: 32px; line-height: 1.15; margin-bottom: 12px; }
-        .conf-page h1.conf-date { font-size: 28px; }
+        body.Conference .navigation-holder { height: 124px; max-height: 124px; overflow: hidden; }
+        .conf-hero-copy { padding: 48px 24px 40px; }
+        .conf-page h1.conf-title { font-size: 32px; width: auto; max-width: 100%; margin-bottom: 12px; }
+        .conf-page h1.conf-title span { font-size: 32px; line-height: 72px; font-weight: 600; white-space: nowrap; width: auto; }
+        .conf-page h1.conf-date { font-size: 27.85px; line-height: 1.2; }
+        .conf-page h1.conf-price { font-size: 32px; line-height: 1.2; }
+        .conf-page h2.conf-h { font-size: 24.71px; line-height: 37px; }
+        .conf-contact h2.conf-h { font-size: 24.71px; }
         .conf-about-grid, .conf-cards, .conf-stats-row, .conf-party-grid { grid-template-columns: minmax(0, 1fr); }
+        .conf-cards img { width: min(296px, 100%); }
         .conf-party-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; }
-        .conf-slot { flex-direction: column; }
-        .conf-page .conf-slot span { white-space: normal; }
+        .conf-line:before { display: none; }
+        .conf-slot, .conf-slot.is-left, .conf-slot.is-right { width: 100%; margin: 0; text-align: left; padding-left: 0; padding-right: 0; }
+        .conf-page .conf-slot h2 { font-size: 32px; }
     }
 </style>
 @endsection
@@ -135,10 +167,12 @@
 
     <section class="conf-schedule" id="schedule">
         <div class="conf-wrap">
-            <div class="conf-slot"><h2>REGISTRATION</h2><span>08:00 - 08:30</span></div>
-            <div class="conf-slot"><h2>Search Engine Optimization Basics and Lifehacks</h2><span>09:00 - 11:00</span></div>
-            <div class="conf-slot"><h2>How to reach top rankings in 5 months for the key search query</h2><span>13:30 - 16:00</span></div>
-            <div class="conf-slot"><h2>Closing ceremony of the conference day one</h2><span>16:00 - 17:00</span></div>
+            <div class="conf-line">
+                <div class="conf-slot is-left"><h2><font>REGISTRATION</font></h2><span>08:00 - 08:30</span></div>
+                <div class="conf-slot is-right"><h2><font>Search Engine Optimization Basics and Lifehacks</font></h2><span>09:00 - 11:00</span></div>
+                <div class="conf-slot is-left"><h2><font>How to reach top rankings in 5 months for the key search query</font></h2><span>13:30 - 16:00</span></div>
+                <div class="conf-slot is-right"><h2><font>Closing ceremony of the conference day one</font></h2><span>16:00 - 17:00</span></div>
+            </div>
             <p><a class="conf-download" href="{{ site_url() }}">Download schedule</a></p>
         </div>
     </section>
@@ -152,6 +186,9 @@
     </section>
 
     <section class="conf-party">
+        <div class="conf-wrap">
+            <h2 class="conf-h conf-party-title">The Great Party</h2>
+        </div>
         <div class="conf-wrap conf-party-grid">
             <div class="conf-party-photos">
                 <img class="conf-tall" src="{{ template_asset('img/content/ablo-heimplatz-zodcbkeohk8-unsplashjpg.jpg') }}" alt="">
@@ -159,7 +196,6 @@
                 <img class="conf-wide" src="{{ template_asset('img/content/lexander-popov-jfomm1mton4-unsplash-1jpg.jpg') }}" alt="">
             </div>
             <div>
-                <h2 class="conf-h">The Great Party</h2>
                 <p class="conf-lead">The main topic of the last year’s conference was digital marketing</p>
                 <h5 class="conf-party-h">The best European DJ</h5>
                 <p class="conf-party-p">For business professionals caught between high OEM price and mediocre print and graphic output, there’s a solution</p>
