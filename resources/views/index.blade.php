@@ -72,8 +72,10 @@
     .conf-party-photos img.conf-dance { grid-column: 2; grid-row: 1 / span 2; width: 350px; height: 350px; margin-top: 41px; }
     .conf-page h5.conf-party-h { margin: 0 0 6px; color: #640a7b; font-size: 20px; font-weight: 700; }
     .conf-page p.conf-party-p { margin: 0 0 18px; color: #1c1c1c; }
-    .conf-contact .conf-wrap { display: flex; justify-content: flex-end; }
-    .conf-contact-card { width: 340px; max-width: 100%; }
+    .conf-contact { position: relative; min-height: 640px; overflow: hidden; }
+    .conf-contact-map { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .conf-contact .conf-wrap { display: flex; justify-content: flex-end; position: relative; z-index: 1; }
+    .conf-contact-card { width: 340px; max-width: 100%; background: #fff; padding: 28px; }
     .conf-form { display: grid; gap: 16px; max-width: 292px; }
     .conf-form label { display: grid; gap: 8px; }
     .conf-form input, .conf-form textarea { border: 1px solid #d9c6e2; padding: 12px 14px; color: #1c1c1c; background: #fff; width: 100%; min-height: 56px; }
@@ -220,6 +222,7 @@
     </section>
 
     <section class="conf-contact" id="contacts">
+        <img class="conf-contact-map" alt="Map of London" src="{{ template_asset('img/map-london.jpg') }}">
         <div class="conf-wrap">
             <div class="conf-contact-card">
                 <h2 class="conf-h">Contact Us</h2>
