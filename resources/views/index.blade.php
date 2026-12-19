@@ -34,14 +34,14 @@
     .conf-page p.conf-sub { margin: 0 auto 28px; max-width: 640px; color: #1c1c1c; font-size: 20px; }
     .conf-cards { display: grid; grid-template-columns: repeat(3, 296px); justify-content: center; gap: 30px; text-align: center; }
     .conf-cards img { width: 296px; object-fit: cover; object-position: center top; display: block; }
-    .conf-cards article:nth-child(1) img, .conf-cards article:nth-child(4) img, .conf-cards article:nth-child(6) img { height: 445px; }
-    .conf-cards article:nth-child(2) img { height: 312px; }
-    .conf-cards article:nth-child(3) img { height: 300px; }
+    .conf-cards article:nth-child(-n+3) img { height: 296px; }
+    .conf-cards article:nth-child(4) img, .conf-cards article:nth-child(6) img { height: 445px; }
     .conf-cards article:nth-child(5) img { height: 299px; }
     .conf-page h5.conf-name { margin: 14px 0 4px; color: #640a7b; font-size: 20px; font-weight: 700; }
     .conf-page p.conf-role { margin: 0 0 8px; color: #1c1c1c; }
-    .conf-social { display: flex; justify-content: center; gap: 14px; list-style: none; margin: 0; padding: 0; }
-    .conf-page .conf-social a { color: #640a7b; display: inline-flex; }
+    .conf-social { display: flex; justify-content: center; align-items: center; gap: 21px; list-style: none; margin: 0; padding: 0; }
+    .conf-page .conf-social a { color: #640a7b; display: inline-flex; width: 40px; height: 40px; }
+    .conf-page .conf-social svg { width: 40px; height: 40px; display: block; }
     .conf-stats { position: relative; background: #2a1033 center / cover no-repeat; }
     .conf-stats .conf-veil { background: rgba(42, 8, 58, 0.45); }
     .conf-stats-row { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 72px 0; text-align: center; }
@@ -56,21 +56,27 @@
     .conf-page .conf-slot h2 { margin: 0; color: #000; font-size: 52px; font-weight: 400; line-height: 1.15; }
     .conf-page .conf-slot h2 font { color: #640a7b; font-weight: 600; }
     .conf-page .conf-slot span { display: block; margin-top: 12px; color: #1c1c1c; font-size: 16px; }
-    .conf-page a.conf-download { color: #640a7b; font-weight: 700; }
+    .conf-schedule .conf-wrap > p { text-align: center; margin: 28px 0 0; }
+    .conf-page a.conf-download { display: inline-block; color: #000; font-weight: 400; font-size: 20px; line-height: 30px; background: #fff; border: 2px solid #000; border-radius: 1px; padding: 18px 40px; text-decoration: none; }
     .conf-ticket { text-align: center; background: #1a1020; }
     .conf-page h1.conf-price { margin: 0 0 12px; color: #fff; font-size: 64px; font-weight: 400; line-height: 96px; }
     .conf-ticket .conf-price-note { color: #fff; }
     .conf-page p.conf-price-note { margin: 0 0 18px; color: #1c1c1c; }
     .conf-page button.conf-buy, .conf-page button.conf-send { background: #640a7b; color: #fff; border: 0; min-height: 52px; padding: 0 28px; cursor: pointer; }
-    .conf-party-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
-    .conf-party-photos { display: grid; grid-template-columns: 150px 250px; gap: 16px; justify-content: center; }
-    .conf-party-photos img { width: 100%; object-fit: cover; display: block; }
-    .conf-party-photos img.conf-wide { grid-column: 1 / -1; height: 280px; }
-    .conf-party-photos img.conf-tall { height: 220px; }
+    .conf-wrap.conf-party-grid { width: auto; max-width: none; margin: 0; padding: 0 48px 0 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: start; }
+    .conf-party-lead { text-align: center; margin: 8px auto 36px; max-width: 640px; }
+    .conf-party-photos { display: grid; grid-template-columns: 250px 350px; column-gap: 48px; justify-content: start; align-items: start; }
+    .conf-party-photos img { object-fit: cover; display: block; }
+    .conf-party-photos img.conf-confetti { grid-column: 1; grid-row: 1; width: 250px; height: 250px; }
+    .conf-party-photos img.conf-booth { grid-column: 1; grid-row: 2; width: 150px; height: 150px; justify-self: end; margin-top: 32px; }
+    .conf-party-photos img.conf-dance { grid-column: 2; grid-row: 1 / span 2; width: 350px; height: 350px; margin-top: 41px; }
     .conf-page h5.conf-party-h { margin: 0 0 6px; color: #640a7b; font-size: 20px; font-weight: 700; }
     .conf-page p.conf-party-p { margin: 0 0 18px; color: #1c1c1c; }
-    .conf-form { display: grid; gap: 12px; max-width: 640px; }
-    .conf-form input, .conf-form textarea { border: 1px solid #d9c6e2; padding: 12px 14px; color: #1c1c1c; background: #fff; width: 100%; }
+    .conf-contact .conf-wrap { display: flex; justify-content: flex-end; }
+    .conf-contact-card { width: 340px; max-width: 100%; }
+    .conf-form { display: grid; gap: 16px; max-width: 292px; }
+    .conf-form label { display: grid; gap: 8px; }
+    .conf-form input, .conf-form textarea { border: 1px solid #d9c6e2; padding: 12px 14px; color: #1c1c1c; background: #fff; width: 100%; min-height: 56px; }
     .conf-partners { text-align: center; }
     .conf-logos { display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 24px; }
     .conf-logos { align-items: flex-start; }
@@ -90,7 +96,12 @@
         .conf-contact h2.conf-h { font-size: 24.71px; }
         .conf-about-grid, .conf-cards, .conf-stats-row, .conf-party-grid { grid-template-columns: minmax(0, 1fr); }
         .conf-cards img { width: min(296px, 100%); }
-        .conf-party-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; }
+        .conf-wrap.conf-party-grid { padding: 0 20px; }
+        .conf-contact .conf-wrap { justify-content: flex-start; }
+        .conf-party-photos { grid-template-columns: minmax(0, 1.67fr) minmax(0, 1fr); column-gap: 16px; width: 100%; }
+        .conf-party-photos img.conf-confetti { grid-column: 1; grid-row: 1; width: 100%; height: auto; aspect-ratio: 1; }
+        .conf-party-photos img.conf-booth { grid-column: 2; grid-row: 1; width: 100%; height: auto; aspect-ratio: 1; justify-self: stretch; margin-top: 0; }
+        .conf-party-photos img.conf-dance { grid-column: 1 / -1; grid-row: 2; width: min(350px, 100%); height: auto; aspect-ratio: 1; margin: 80px auto 0; justify-self: center; }
         .conf-line:before { display: none; }
         .conf-slot, .conf-slot.is-left, .conf-slot.is-right { width: 100%; margin: 0; text-align: left; padding-left: 0; padding-right: 0; }
         .conf-page .conf-slot h2 { font-size: 32px; }
@@ -137,9 +148,9 @@
                     <h5 class="conf-name">{{ $person[1] }}</h5>
                     <p class="conf-role">{{ $person[2] }}</p>
                     <ul class="conf-social">
-                        <li><a href="https://facebook.com/" aria-label="Facebook"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg></a></li>
-                        <li><a href="https://twitter.com/" aria-label="Twitter"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 7.3c.5-.3.9-.8 1.1-1.4-.5.3-1 .5-1.6.6A2.6 2.6 0 0 0 14.7 9c0 .2 0 .4.1.6-2.2-.1-4.1-1.1-5.4-2.7-.2.4-.3.8-.3 1.3 0 .9.5 1.7 1.2 2.2-.4 0-.8-.1-1.2-.4v.1c0 1.3.9 2.3 2.1 2.6-.2.1-.5.1-.7.1-.2 0-.3 0-.5-.1.3 1 1.2 1.8 2.3 1.8A5.3 5.3 0 0 1 6 16.6 7.4 7.4 0 0 0 10 17.8c4.8 0 7.4-4 7.4-7.4v-.3c.5-.4.9-.8 1.2-1.3-.5.2-1 .4-1.5.4.5-.3.9-.8 1.1-1.3z"/></svg></a></li>
-                        <li><a href="https://linkedin.com/in/" aria-label="LinkedIn"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 9H4V20h2.5V9zM5.2 4C4.4 4 3.8 4.6 3.8 5.4s.6 1.4 1.4 1.4 1.5-.6 1.5-1.4S6 4 5.2 4zM20 20h-2.5v-5.6c0-1.6-.6-2.6-2-2.6-1 0-1.6.7-1.9 1.3-.1.2-.1.6-.1.9V20H11V9h2.4v1.5c.4-.7 1.3-1.8 3.2-1.8 2.3 0 4 1.5 4 4.8V20z"/></svg></a></li>
+                        <li><a href="https://facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#640a7b"/><path fill="#fff" d="M13.4 8.1h1.7V6.2h-1.7c-1.6 0-2.7 1.1-2.7 2.7v1.3H9v2h1.7V18h2.3v-5.8h1.7l.4-2h-2.1V9c0-.4.3-.9 1-.9z"/></svg></a></li>
+                        <li><a href="https://twitter.com/" aria-label="Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#640a7b" d="M21.5 6.1c-.6.3-1.3.5-2 .6a3.5 3.5 0 0 0 1.5-1.9 7 7 0 0 1-2.2.8 3.5 3.5 0 0 0-6 3.2 10 10 0 0 1-7.2-3.6 3.5 3.5 0 0 0 1.1 4.6 3.4 3.4 0 0 1-1.6-.4v.1a3.5 3.5 0 0 0 2.8 3.4 3.5 3.5 0 0 1-1.6.1 3.5 3.5 0 0 0 3.3 2.4 7 7 0 0 1-5.2 1.5 10 10 0 0 0 5.4 1.6c6.5 0 10-5.4 10-10v-.5a7 7 0 0 0 1.7-1.8z"/></svg></a></li>
+                        <li><a href="https://linkedin.com/in/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#640a7b"/><path fill="#fff" d="M6.7 9.4H4.9V18h1.8V9.4zM5.8 5.2c-.6 0-1.1.5-1.1 1.1S5.2 7.4 5.8 7.4s1.1-.5 1.1-1.1-.5-1.1-1.1-1.1zM19 18h-1.8v-4.2c0-1.1-.4-1.8-1.4-1.8-.9 0-1.4.6-1.4 1.8V18H12.6V9.4h1.7v1.1c.4-.6 1.1-1.2 2.3-1.2 1.7 0 2.4 1.1 2.4 3.3V18z"/></svg></a></li>
                     </ul>
                 </article>
                 @endforeach
@@ -188,15 +199,15 @@
     <section class="conf-party">
         <div class="conf-wrap">
             <h2 class="conf-h conf-party-title">The Great Party</h2>
+            <p class="conf-lead conf-party-lead">The main topic of the last year’s conference was digital marketing</p>
         </div>
         <div class="conf-wrap conf-party-grid">
             <div class="conf-party-photos">
-                <img class="conf-tall" src="{{ template_asset('img/content/ablo-heimplatz-zodcbkeohk8-unsplashjpg.jpg') }}" alt="">
-                <img class="conf-tall" src="{{ template_asset('img/content/lexander-popov-f3e6yno3y98-unsplashjpg.jpg') }}" alt="">
-                <img class="conf-wide" src="{{ template_asset('img/content/lexander-popov-jfomm1mton4-unsplash-1jpg.jpg') }}" alt="">
+                <img class="conf-confetti" src="{{ template_asset('img/content/ablo-heimplatz-zodcbkeohk8-unsplashjpg.jpg') }}" alt="">
+                <img class="conf-booth" src="{{ template_asset('img/content/lexander-popov-f3e6yno3y98-unsplashjpg.jpg') }}" alt="">
+                <img class="conf-dance" src="{{ template_asset('img/content/lexander-popov-jfomm1mton4-unsplash-1jpg.jpg') }}" alt="">
             </div>
             <div>
-                <p class="conf-lead">The main topic of the last year’s conference was digital marketing</p>
                 <h5 class="conf-party-h">The best European DJ</h5>
                 <p class="conf-party-p">For business professionals caught between high OEM price and mediocre print and graphic output, there’s a solution</p>
                 <h5 class="conf-party-h">Great atmosphere and new contacts</h5>
@@ -209,15 +220,17 @@
 
     <section class="conf-contact" id="contacts">
         <div class="conf-wrap">
-            <h2 class="conf-h">Contact Us</h2>
-            <p class="conf-lead">We аre here to help and answer any question you might have.</p>
-            <form class="conf-form" action="{{ site_url() }}" method="get">
-                <label>Your Name<input type="text" name="name"></label>
-                <label>Phone<input type="text" name="phone"></label>
-                <label>Email<input type="email" name="email"></label>
-                <label>Message<textarea name="message" rows="4"></textarea></label>
-                <button class="conf-send" type="submit">Send Message</button>
-            </form>
+            <div class="conf-contact-card">
+                <h2 class="conf-h">Contact Us</h2>
+                <p class="conf-lead">We аre here to help and answer any question you might have.</p>
+                <form class="conf-form" action="{{ site_url() }}" method="get">
+                    <label>Your Name<input type="text" name="name" placeholder="Your Name"></label>
+                    <label>Phone<input type="text" name="phone" placeholder="Phone"></label>
+                    <label>Email<input type="email" name="email" placeholder="Email"></label>
+                    <label>Message<textarea name="message" rows="4" placeholder="Message"></textarea></label>
+                    <button class="conf-send" type="submit">Send Message</button>
+                </form>
+            </div>
         </div>
     </section>
 
