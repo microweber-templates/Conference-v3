@@ -61,7 +61,7 @@
     .conf-ticket { text-align: center; background: #1a1020; }
     .conf-page h1.conf-price { margin: 0 0 12px; color: #fff; font-size: 64px; font-weight: 400; line-height: 96px; }
     .conf-ticket .conf-price-note { color: #fff; }
-    .conf-page p.conf-price-note { margin: 0 0 18px; color: #1c1c1c; }
+    .conf-page p.conf-price-note { margin: 0 0 18px; color: #fff; }
     .conf-page button.conf-buy, .conf-page button.conf-send { background: #640a7b; color: #fff; border: 0; min-height: 52px; padding: 0 28px; cursor: pointer; }
     .conf-wrap.conf-party-grid { width: auto; max-width: none; margin: 0; padding: 0 48px 0 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: start; }
     .conf-party-lead { text-align: center; margin: 8px auto 36px; max-width: 640px; }
@@ -96,7 +96,8 @@
         .conf-contact h2.conf-h { font-size: 24.71px; }
         .conf-about-grid, .conf-cards, .conf-stats-row, .conf-party-grid { grid-template-columns: minmax(0, 1fr); }
         .conf-cards img { width: min(296px, 100%); }
-        .conf-wrap.conf-party-grid { padding: 0 20px; }
+        .conf-wrap.conf-party-grid { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
+        .conf-wrap.conf-party-grid > div:last-child { order: -1; }
         .conf-contact .conf-wrap { justify-content: flex-start; }
         .conf-party-photos { grid-template-columns: minmax(0, 1.67fr) minmax(0, 1fr); column-gap: 16px; width: 100%; }
         .conf-party-photos img.conf-confetti { grid-column: 1; grid-row: 1; width: 100%; height: auto; aspect-ratio: 1; }
