@@ -91,7 +91,7 @@
         body.Conference .navigation-holder { height: 124px; max-height: 124px; overflow: hidden; }
         .conf-hero-copy { padding: 48px 24px 40px; }
         .conf-page h1.conf-title { font-size: 32px; width: auto; max-width: 100%; margin-bottom: 12px; }
-        .conf-page h1.conf-title span { font-size: 32px; line-height: 72px; font-weight: 600; white-space: nowrap; width: auto; }
+        .conf-page h1.conf-title span { font-size: 32px; line-height: 1.3; font-weight: 600; white-space: normal; width: auto; }
         .conf-page h1.conf-date { font-size: 27.85px; line-height: 1.2; }
         .conf-page h1.conf-price { font-size: 32px; line-height: 1.2; }
         .conf-page h2.conf-h { font-size: 24.71px; line-height: 37px; }
