@@ -17,7 +17,7 @@
         "base"
     ],
     "extra": {
-        "preview_url": "https://conference.sites.microweber.page",
+        "preview_url": "https://conference.sites.microweber.page/",
         "target-dir": "Conference"
     },
     "license": "MIT"
