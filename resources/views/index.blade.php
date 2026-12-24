@@ -113,6 +113,7 @@
 @endsection
 
 @section('content')
+<div class="edit" rel="content" field="content">
 <div class="conf-page">
     <section class="conf-hero" style="background-image: url('{{ template_asset('img/content/lexandre-pellaes-6vajp0pscx0-unsplashjpg.jpg') }}');">
         <div class="conf-veil"></div>
@@ -250,5 +251,6 @@
             </div>
         </div>
     </section>
+</div>
 </div>
 @endsection
