@@ -100,3 +100,10 @@
 		background-repeat: no-repeat;
 	}
 }
+
+@media screen and (max-width: 767px) {
+	#mw-element-1743085644420 {
+		font-size: 40px;
+		line-height: 1.15;
+	}
+}
